@@ -1,7 +1,7 @@
 # Third-Party Notices — Olympium for OpenHarmony / HarmonyOS
 
 ## First-Party Code
-All first-party ArkTS source code, Stage Model manifests, and packaging scripts in this repository are licensed under **Apache License, Version 2.0** ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+All first-party ArkTS source code, Stage Model manifests, and packaging scripts in `harmony/` are licensed under **Apache License, Version 2.0** ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 
 ## Third-Party Frameworks & Optional Container Runtimes
 

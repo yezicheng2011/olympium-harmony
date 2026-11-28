@@ -26,17 +26,17 @@ export PATH="$HOME/command-line-tools/bin:$PATH"
 --------------------------------------------------------------------
 2. 一键编译并打包 .hap 与 .app
 --------------------------------------------------------------------
-# 在仓库根目录执行
+cd harmony
 chmod +x package-harmony.sh
 
-# 方式 A：使用打包脚本（输出到 dist/）
+# 方式 A：使用打包脚本（输出到 harmony/dist/）
 ./package-harmony.sh
 
 # 方式 B：直接使用 hvigorw 命令
 hvigorw assembleHap --mode module -p product=default -p buildMode=release --no-daemon
 hvigorw assembleApp --mode project -p product=default -p buildMode=release --no-daemon
 
-输出产物（位于 dist/）：
+输出产物（位于 harmony/dist/）：
   dist/entry-default-signed.hap (或 entry-default-unsigned.hap)
   dist/olympium-default-signed.app
 
