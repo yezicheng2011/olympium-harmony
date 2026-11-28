@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Olympium Universal Cross-Platform App for OpenHarmony / HarmonyOS"
+    },
+    {
+      "name": "entry_desc",
+      "value": "Native tap-to-install launcher for HAP, APK, EXE/MSI, DEB/RPM/ELF, and macOS packages"
+    },
+    {
+      "name": "entry_label",
+      "value": "Olympium"
+    }
+  ]
+}
