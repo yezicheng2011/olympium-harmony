@@ -1,0 +1,47 @@
+====================================================================
+Olympium for OpenHarmony / HarmonyOS — 编译与打包命令指南 (BUILD.txt)
+====================================================================
+
+技术栈：ArkTS (Stage Model, API 12+) + Hvigor
+支持架构：多 ABI 融合（arm64-v8a + armeabi-v7a + x86_64）
+支持设备：手机 (phone)、平板 (tablet)、PC/2in1
+原生体验：
+  - 统一最新金色东方龙图标 (entry/src/main/resources/base/media/icon.png)
+  - 已在 module.json5 注册原生文件打开协议 (ohos.want.action.viewData)，点击安装包即唤起：
+      * .hap：调用 OpenHarmony/HarmonyOS 原生安装流程
+      * .apk：精简 Android 兼容桥接 / ADB + scrcpy（不含完整 OS 镜像）
+      * .exe / .msi：自动 Wine + Box64/QEMU 运行（无需手动开启）
+      * .deb / .rpm / 跨架构 ELF：跨架构 x86/x86_64/arm32/arm64 QEMU 容器
+      * .dmg / .pkg / .app：Darling GUI / ARM64 桥接
+
+--------------------------------------------------------------------
+1. 前置环境
+--------------------------------------------------------------------
+- DevEco Studio 5.0+ 或 OpenHarmony Command Line Tools (API 12, 5.0.0)
+- Node.js 18+、ohpm、hvigorw、hdc（确保已加入 PATH）
+
+export DEVECO_SDK_HOME="$HOME/OpenHarmony/Sdk"
+export PATH="$HOME/command-line-tools/bin:$PATH"
+
+--------------------------------------------------------------------
+2. 一键编译并打包 .hap 与 .app
+--------------------------------------------------------------------
+cd harmony
+chmod +x package-harmony.sh
+
+# 方式 A：使用打包脚本（输出到 harmony/dist/）
+./package-harmony.sh
+
+# 方式 B：直接使用 hvigorw 命令
+hvigorw assembleHap --mode module -p product=default -p buildMode=release --no-daemon
+hvigorw assembleApp --mode project -p product=default -p buildMode=release --no-daemon
+
+输出产物（位于 harmony/dist/）：
+  dist/entry-default-signed.hap (或 entry-default-unsigned.hap)
+  dist/olympium-default-signed.app
+
+--------------------------------------------------------------------
+3. 通过 HDC 安装到鸿蒙设备 / 模拟器
+--------------------------------------------------------------------
+hdc install -r dist/entry-default-signed.hap
+hdc shell aa start -a EntryAbility -b org.olympium.harmony
